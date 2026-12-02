@@ -582,6 +582,17 @@ export interface AssetDetail {
   depositTip?: string;
 }
 
+export interface AssetDividendRecord {
+  id: number;
+  amount: numberInString;
+  asset: string;
+  divTime: number;
+  enInfo: string;
+  tranId: number;
+  /** 1 for asset credited (inflow), -1 for asset debited (outflow) */
+  direction: 1 | -1;
+}
+
 export interface SymbolTradeFee {
   symbol: string;
   makerCommission: numberInString;

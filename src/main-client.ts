@@ -58,6 +58,7 @@ import {
   APITradingStatus,
   ApplicationStatus,
   AssetDetail,
+  AssetDividendRecord,
   BasicFromPaginatedParams,
   BasicFuturesSubAccountParams,
   BasicMarginAssetParams,
@@ -1791,7 +1792,9 @@ export class MainClient extends BaseRestClient {
     return this.getPrivate('sapi/v1/asset/dribblet', params);
   }
 
-  getAssetDividendRecord(params?: BasicAssetPaginatedParams): Promise<any> {
+  getAssetDividendRecord(
+    params?: BasicAssetPaginatedParams,
+  ): Promise<RowsWithTotal<AssetDividendRecord>> {
     return this.getPrivate('sapi/v1/asset/assetDividend', params);
   }
 
